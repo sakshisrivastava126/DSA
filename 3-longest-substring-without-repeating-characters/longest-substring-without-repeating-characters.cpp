@@ -1,9 +1,9 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int l=0, r=0;
-        int ans=0;
         unordered_map<char, int> mp;
+        int ans=0;
+        int l=0, r=0;
         while(r < s.size()){
             if(mp.find(s[r]) == mp.end()){
                 mp[s[r]]++;
