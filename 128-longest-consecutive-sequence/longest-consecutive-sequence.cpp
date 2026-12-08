@@ -1,22 +1,23 @@
 class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
-        //sari values set me daal di
-       set<int> s(nums.begin(), nums.end());
-       int maxi=0;
+        unordered_set<int> st(nums.begin(), nums.end());
+        int ans=0;
 
-        //traverse through array and check kya prev seq element exist krta hai iss element ka?
-       for(int elem : s){
-        int cnt=0;
-        //agar ni krta then it is start of a sequence, check krlo further 
-            if(s.find(elem-1) == s.end()){
-                while(s.find(elem) != s.end()){
+        for (int elem : st) {
+            if (st.find(elem - 1) == st.end()) {
+                int cnt = 1;
+                int curr = elem;
+
+                while (st.find(curr + 1) != st.end()) {
+                    curr++;
                     cnt++;
-                    elem++;
                 }
+
+                ans = max(ans, cnt);
             }
-            maxi = max(maxi, cnt);
         }
-        return maxi;
+        
+        return ans;
     }
 };
