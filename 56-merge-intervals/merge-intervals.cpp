@@ -21,9 +21,6 @@ public:
                 q = rm;
                 continue;
             }
-            else if(q > lm && q > rm){
-                continue;
-            } 
         }
         ans.push_back({p, q});
         return ans;
