@@ -19,7 +19,6 @@ public:
                 ans.push_back({p, q});
                 p = lm;
                 q = rm;
-                continue;
             }
         }
         ans.push_back({p, q});
