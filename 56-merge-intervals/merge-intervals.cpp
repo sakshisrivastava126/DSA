@@ -1,28 +1,31 @@
 class Solution {
 public:
-    vector<vector<int>> merge(vector<vector<int>>& iv) {
+    vector<vector<int>> merge(vector<vector<int>>& intervals) {
         vector<vector<int>> ans;
-        if(iv.size()==1) return iv;
-        sort(iv.begin(), iv.end());
+        sort(intervals.begin(), intervals.end());
+        if(intervals.size()==1) return intervals;
 
-        int l = iv[0][0];
-        int r = iv[0][1];
-        for(int i=1; i<iv.size(); i++){
-            int cl = iv[i][0];
-            int cr = iv[i][1];
-            if(r >= cl && r< cr){
-                r = cr;
+        int p = intervals[0][0];
+        int q = intervals[0][1];
+        
+        for(int i=0; i<intervals.size()-1; i++){
+            int lm = intervals[i+1][0];
+            int rm = intervals[i+1][1];
+
+            if(lm <= q && rm > q){
+                q = rm;
             }
-            else if(r < cl){
-                ans.push_back({l,r});
-                l = cl, r=cr;
+            else if(lm > q){
+                ans.push_back({p, q});
+                p = lm;
+                q = rm;
                 continue;
             }
-            else if(r>cl && r > cr){
+            else if(q > lm && q > rm){
                 continue;
-            }
+            } 
         }
-        ans.push_back({l, r});
+        ans.push_back({p, q});
         return ans;
     }
 };
