@@ -10,7 +10,11 @@ public:
 
             long long time = 0;
             for(auto it : piles){
-                time += (it + mid - 1) / mid;
+                if(it <= mid) time+=1;
+                else {
+                    time += it/mid;
+                    if(it%mid != 0) time+=1;
+                }
             }
 
             if(time <= hr){
