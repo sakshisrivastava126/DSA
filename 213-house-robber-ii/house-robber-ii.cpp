@@ -1,22 +1,24 @@
 class Solution {
 public:
-    int solve(vector<int>& nums, int i, vector<int>& dp){
-        if(i >= nums.size()) return 0;
+    int n;
+    int solve(vector<int>& nums, vector<int>& dp, int i, int end){
+        if(i > end) return 0;
 
         if(dp[i] != -1) return dp[i];
 
-        int pick = nums[i] + solve(nums, i+2, dp);
-        int skip = solve(nums, i+1, dp);
+        int x = nums[i] + solve(nums, dp, i+2, end);
+        int y = solve(nums, dp, i+1, end);
 
-        return dp[i] = max(pick, skip);
+        return dp[i] = max(x, y);
     }
     int rob(vector<int>& nums) {
-        if(nums.size()==1) return nums[0];
-        vector<int> dp1(nums.size()+1, -1);
-        vector<int> dp2(nums.size()+1, -1);
-        int case1 = solve(nums, 1, dp1);
-        nums.pop_back();
-        int case2 = solve(nums, 0, dp2);
-        return max(case1, case2);
+        n = nums.size();
+        if(n==1) return nums[0];
+        vector<int> dp1(n+1, -1);
+        vector<int> dp2(n+1, -1);
+        int x = solve(nums, dp1, 1, n-1);
+        int y = solve(nums, dp2, 0, n-2);
+        int ans = max(x, y);
+        return ans;
     }
 };
